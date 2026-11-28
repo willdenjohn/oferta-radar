@@ -17,12 +17,22 @@ logger = logging.getLogger(__name__)
 
 async def monitor_main():
     await init_db()
-    client = create_client()
-    async with client:
-        await client.start(phone=os.environ.get("TG_PHONE"))
-        await setup_monitor(client)
-        logger.info("Oferta Radar running...")
-        await client.run_until_disconnected()
+    while True:
+        try:
+            client = create_client()
+            async with client:
+                await client.start(phone=os.environ.get("TG_PHONE"))
+                ready = await setup_monitor(client)
+                if ready is False:
+                    return
+                logger.info("Oferta Radar running...")
+                await client.run_until_disconnected()
+        except (KeyboardInterrupt, SystemExit):
+            logger.info("Monitor stopped.")
+            return
+        except Exception as e:
+            logger.warning(f"Connection lost: {e} — reconnecting in 10s...")
+            await asyncio.sleep(10)
 
 
 async def scan_main(query: str | None):
