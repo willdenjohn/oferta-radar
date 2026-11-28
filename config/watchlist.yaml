@@ -40,6 +40,17 @@ products:
       - "redmi note 14 pro"
     categories: ["smartphone"]
 
+  - name: "Xiaomi Redmi Note 15"
+    keywords:
+      - "redmi note 15"
+      - "redmi 15"
+      - "note 15 pro"
+      - "redmi note 15 pro"
+      - "redmi note 15 pro+"
+      - "note 15 pro max"
+      - "redmi note 15 5g"
+    categories: ["smartphone"]
+
   - name: "Motorola Edge 50"
     keywords:
       - "edge 50 neo"
