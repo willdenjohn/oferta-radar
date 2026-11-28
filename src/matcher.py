@@ -15,12 +15,30 @@ def extract_url(text: str) -> str | None:
     return m.group(0) if m else None
 
 
-def match_products(text: str, watchlist: list[dict], threshold: int = 65) -> list[dict]:
+def _score_keyword(keyword: str, text_lower: str) -> int:
+    kw = keyword.lower()
+
+    if re.search(r"\b" + re.escape(kw) + r"\b", text_lower):
+        return 100
+
+    tokens = kw.split()
+    if len(tokens) > 1:
+        if all(re.search(r"\b" + re.escape(t) + r"\b", text_lower) for t in tokens if len(t) >= 2):
+            return 90
+        return 0
+
+    if len(kw) <= 5:
+        return 100 if kw in text_lower else 0
+
+    return fuzz.partial_ratio(kw, text_lower)
+
+
+def match_products(text: str, watchlist: list[dict], threshold: int = 80) -> list[dict]:
     text_lower = text.lower()
     matches = []
     for product in watchlist:
         for keyword in product["keywords"]:
-            score = fuzz.partial_ratio(keyword.lower(), text_lower)
+            score = _score_keyword(keyword, text_lower)
             if score >= threshold:
                 matches.append({
                     "product": product["name"],
