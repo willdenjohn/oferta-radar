@@ -5,14 +5,13 @@ COUPON_PATTERNS = [
     r"USE[:\s]+([A-Z0-9]{4,20})",
     r"CÓDIGO[:\s]+([A-Z0-9]{4,20})",
     r"CODE[:\s]+([A-Z0-9]{4,20})",
-    r"\b([A-Z]{2,}[0-9]{1,3})\b",
 ]
 
 CATEGORY_KEYWORDS = {
     "smartphone": ["celular", "smartphone", "phone", "iphone", "android", "samsung", "motorola", "xiaomi", "redmi"],
-    "eletrônico": ["eletrônico", "eletronico", "tech", "gadget", "eletr"],
-    "computador": ["notebook", "laptop", "pc", "computador", "desktop"],
-    "áudio": ["fone", "headphone", "earphone", "bluetooth", "speaker", "caixa de som"],
+    "electronics": ["eletrônico", "eletronico", "tech", "gadget", "eletr"],
+    "computer": ["notebook", "laptop", "pc", "computador", "desktop"],
+    "audio": ["fone", "headphone", "earphone", "bluetooth", "speaker", "caixa de som"],
     "wearable": ["smartwatch", "watch", "relógio", "relogio", "band", "pulseira"],
 }
 

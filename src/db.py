@@ -38,12 +38,12 @@ async def init_db():
 async def save_deal(group_id, group_name, message_id, text, product_match, score, price=None, url=None):
     async with aiosqlite.connect(DB_PATH) as db:
         try:
-            await db.execute(
+            cursor = await db.execute(
                 "INSERT OR IGNORE INTO deals (group_id, group_name, message_id, text, product_match, score, price, url) VALUES (?,?,?,?,?,?,?,?)",
                 (group_id, group_name, message_id, text, product_match, score, price, url),
             )
             await db.commit()
-            return True
+            return cursor.rowcount > 0
         except Exception:
             return False
 

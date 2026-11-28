@@ -15,6 +15,14 @@ async def setup_monitor(client: TelegramClient):
     notify_chat = int(os.environ["TG_NOTIFY_CHAT_ID"])
     group_ids = watchlist.get("groups") or None
 
+    if not group_ids:
+        logger.warning("No groups configured — monitoring all incoming messages")
+
+    product_cats = []
+    for p in watchlist["products"]:
+        product_cats.extend(p.get("categories", []))
+    watchlist_names = [p["name"] for p in watchlist["products"]]
+
     @client.on(events.NewMessage(chats=group_ids))
     async def handler(event):
         if not event.message.text:
@@ -32,14 +40,9 @@ async def setup_monitor(client: TelegramClient):
             if saved:
                 await send_deal_alert(client, notify_chat, match, group_name)
 
-        product_cats = []
-        for p in watchlist["products"]:
-            product_cats.extend(p.get("categories", []))
-
         for coupon in extract_coupon_deals(text):
             await save_coupon(event.chat_id, event.message.id, coupon["code"], str(coupon["categories"]), coupon["context"])
             if coupon["categories"] and any(c in product_cats for c in coupon["categories"]):
-                watchlist_names = [p["name"] for p in watchlist["products"]]
                 await send_coupon_alert(client, notify_chat, coupon, group_name, watchlist_names)
 
-    logger.info(f"Monitor ativo | grupos: {len(group_ids) if group_ids else 'todos'} | produtos: {len(watchlist['products'])}")
+    logger.info(f"Monitoring | groups: {len(group_ids) if group_ids else 'all'} | products: {len(watchlist['products'])}")
