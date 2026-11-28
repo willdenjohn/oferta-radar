@@ -12,7 +12,11 @@ logger = logging.getLogger(__name__)
 
 async def setup_monitor(client: TelegramClient):
     watchlist = load_watchlist()
-    notify_chat = int(os.environ["TG_NOTIFY_CHAT_ID"])
+    _notify_raw = os.environ.get("TG_NOTIFY_CHAT_ID", "").strip()
+    if not _notify_raw:
+        logger.error("TG_NOTIFY_CHAT_ID not set — get your ID from @userinfobot on Telegram and add to .env")
+        return
+    notify_chat = int(_notify_raw)
     group_ids = watchlist.get("groups") or None
 
     if not group_ids:
