@@ -1,0 +1,7 @@
+products:
+  - name: "Moto G85"
+    keywords: ["moto g85", "motog85", "g85", "g 85"]
+    max_price: 1500
+    categories: ["celular", "smartphone"]
+
+groups: []
