@@ -33,8 +33,12 @@ def _score_keyword(keyword: str, text_lower: str) -> int:
     return fuzz.partial_ratio(kw, text_lower)
 
 
+def _strip_urls(text: str) -> str:
+    return re.sub(r"https?://\S+", " ", text)
+
+
 def match_products(text: str, watchlist: list[dict], threshold: int = 80) -> list[dict]:
-    text_lower = text.lower()
+    text_lower = _strip_urls(text).lower()
     matches = []
     for product in watchlist:
         for keyword in product["keywords"]:
